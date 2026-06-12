@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMP AES Encryptor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>BMP AES Encryptor</h1>
+
+    <form id="uploadForm">
+      <div class="field">
+        <label for="image">BMP Image</label>
+        <input type="file" id="image" name="image" accept=".bmp" required />
+      </div>
+
+      <div class="field">
+        <label for="key">AES Key (hex)</label>
+        <input type="text" id="key" name="key" placeholder="e.g. 000102030405060708090a0b0c0d0e0f" required />
+        <small>16 hex bytes = AES-128 &nbsp;|&nbsp; 24 = AES-192 &nbsp;|&nbsp; 32 = AES-256</small>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="operation">Operation</label>
+          <select id="operation" name="operation">
+            <option value="encrypt">Encrypt</option>
+            <option value="decrypt">Decrypt</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mode">Mode</label>
+          <select id="mode" name="mode">
+            <option value="ECB">ECB</option>
+            <option value="CBC">CBC</option>
+            <option value="CTR">CTR</option>
+            <option value="OFB">OFB</option>
+            <option value="CFB">CFB</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn">Submit</button>
+    </form>
+
+    <div id="status" class="status hidden">
+      <div class="spinner"></div>
+      <span id="statusText">Processing…</span>
+    </div>
+
+    <div id="result" class="result hidden">
+      <p>Done! Your image is ready:</p>
+      <a id="downloadLink" href="#" target="_blank">Download processed image</a>
+    </div>
+
+    <div id="error" class="error hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

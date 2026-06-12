@@ -1,0 +1,78 @@
+services:
+  c02-broker:
+    build: ./C02-Broker
+    container_name: c02-broker
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+      - "8802:8080"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - hpc-security-net
+
+  c05-storage:
+    build: ./C05-Storage
+    container_name: c05-storage
+    ports:
+      - "3306:3306"
+      - "8806:8081"
+      - "8805:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8081/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    networks:
+      - hpc-security-net
+
+  c01-frontend:
+    build: ./C01-Frontend
+    container_name: c01-frontend
+    ports:
+      - "3000:3000"
+      - "8801:8080"
+    depends_on:
+      c02-broker:
+        condition: service_healthy
+    networks:
+      - hpc-security-net
+
+  c03-master:
+    build: ./C03-Master
+    container_name: c03-master
+    ports:
+      - "8807:8080"
+    volumes:
+      - ssh-keys:/ssh-keys
+    depends_on:
+      c02-broker:
+        condition: service_healthy
+      c05-storage:
+        condition: service_healthy
+    networks:
+      - hpc-security-net
+
+  c04-worker:
+    build: ./C04-Worker
+    container_name: c04-worker
+    ports:
+      - "8808:8080"
+    volumes:
+      - ssh-keys:/ssh-keys
+    depends_on:
+      - c03-master
+    networks:
+      - hpc-security-net
+
+volumes:
+  ssh-keys:
+
+networks:
+  hpc-security-net:
+    driver: bridge

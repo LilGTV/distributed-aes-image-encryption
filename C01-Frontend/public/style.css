@@ -1,0 +1,121 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 16px rgba(0,0,0,.1);
+  padding: 2rem;
+  width: 100%;
+  max-width: 520px;
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+  color: #1a1a2e;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  margin-bottom: 1rem;
+}
+
+.field label { font-size: .85rem; font-weight: 600; color: #444; }
+.field small  { font-size: .75rem; color: #888; }
+
+input[type="text"],
+input[type="file"],
+select {
+  padding: .5rem .7rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: .95rem;
+  width: 100%;
+}
+
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  border-color: #4f6ef7;
+  box-shadow: 0 0 0 3px rgba(79,110,247,.15);
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+}
+.row .field { flex: 1; }
+
+button[type="submit"] {
+  margin-top: .5rem;
+  width: 100%;
+  padding: .65rem;
+  background: #4f6ef7;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .2s;
+}
+button[type="submit"]:hover  { background: #3a57d6; }
+button[type="submit"]:disabled { background: #a0aec0; cursor: not-allowed; }
+
+.hidden { display: none !important; }
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1.2rem;
+  color: #555;
+  font-size: .95rem;
+}
+
+.spinner {
+  width: 20px; height: 20px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #4f6ef7;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.result {
+  margin-top: 1.2rem;
+  padding: 1rem;
+  background: #f0fff4;
+  border: 1px solid #9ae6b4;
+  border-radius: 6px;
+  font-size: .95rem;
+}
+.result a {
+  display: inline-block;
+  margin-top: .4rem;
+  color: #276749;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.error {
+  margin-top: 1.2rem;
+  padding: 1rem;
+  background: #fff5f5;
+  border: 1px solid #feb2b2;
+  border-radius: 6px;
+  color: #c53030;
+  font-size: .9rem;
+}
